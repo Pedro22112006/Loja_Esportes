@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho - SportMax</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .carrinho-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 70vh;
+        }
+
+        .carrinho-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .carrinho-title {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin: 0;
+        }
+
+        .cart-count-display {
+            font-size: 1.1rem;
+            color: var(--dark);
+            background: var(--light);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .carrinho-content {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .itens-carrinho {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .resumo-carrinho {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .carrinho-vazio {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+
+        .carrinho-vazio i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+
+        .carrinho-vazio h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .carrinho-vazio p {
+            margin-bottom: 30px;
+        }
+
+        .item-carrinho {
+            display: grid;
+            grid-template-columns: 100px 1fr auto auto;
+            gap: 20px;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .item-carrinho:last-child {
+            border-bottom: none;
+        }
+
+        .item-imagem {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .item-imagem img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-nome {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        .item-preco {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .item-quantidade {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantidade-btn {
+            width: 35px;
+            height: 35px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quantidade-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .quantidade-input {
+            width: 50px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 8px;
+            font-size: 1rem;
+        }
+
+        .remover-item {
+            background: none;
+            border: none;
+            color: #ff4444;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: color 0.3s;
+            padding: 10px;
+        }
+
+        .remover-item:hover {
+            color: #cc0000;
+        }
+
+        .subtotal-item {
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 1.2rem;
+        }
+
+        .resumo-titulo {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            text-align: center;
+        }
+
+        .resumo-linha {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .resumo-total {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+
+        .btn-finalizar {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-bottom: 15px;
+        }
+
+        .btn-finalizar:hover {
+            background-color: #256a8a;
+        }
+
+        .btn-continuar {
+            width: 100%;
+            padding: 12px;
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-continuar:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .loading i {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        @media (max-width: 968px) {
+            .carrinho-content {
+                grid-template-columns: 1fr;
+            }
+
+            .resumo-carrinho {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .carrinho-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .item-carrinho {
+                grid-template-columns: 80px 1fr;
+                gap: 15px;
+            }
+
+            .item-quantidade {
+                grid-column: 1 / -1;
+                justify-content: center;
+                margin-top: 10px;
+            }
+
+            .subtotal-item {
+                grid-column: 2;
+                text-align: right;
+            }
+
+            .remover-item {
+                grid-column: 2;
+                justify-self: end;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo" style="text-decoration: none; color: inherit;">
+                    <i class="fas fa-dumbbell"></i>
+                    <span>SportMax</span>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="index.html#produtos">Produtos</a></li>
+                        <li><a href="index.html#categorias">Categorias</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <a href="index.html" class="cart-btn" style="text-decoration: none;">
+                        <i class="fas fa-arrow-left"></i>
+                        Voltar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo do Carrinho -->
+    <main class="carrinho-container">
+        <div class="carrinho-header">
+            <h1 class="carrinho-title">Meu Carrinho</h1>
+            <span class="cart-count-display" id="cartCountDisplay">0 itens</span>
+        </div>
+
+        <div class="carrinho-content">
+            <div class="itens-carrinho" id="itensCarrinho">
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Carregando carrinho...</p>
+                </div>
+            </div>
+
+            <div class="resumo-carrinho" id="resumoCarrinho" style="display: none;">
+                <h3 class="resumo-titulo">Resumo do Pedido</h3>
+                <div class="resumo-linha">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">R$ 0,00</span>
+                </div>
+                <div class="resumo-linha">
+                    <span>Frete:</span>
+                    <span id="frete">R$ 0,00</span>
+                </div>
+                <div class="resumo-linha">
+                    <span>Desconto:</span>
+                    <span id="desconto">- R$ 0,00</span>
+                </div>
+                <div class="resumo-total">
+                    <span>Total:</span>
+                    <span id="total">R$ 0,00</span>
+                </div>
+                <button class="btn-finalizar" id="finalizarCompra">Finalizar Compra</button>
+                <button class="btn-continuar" onclick="window.location.href='index.html'">Continuar Comprando</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="carrinho.js"></script>
+</body>
+</html>
